@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>CS2 Раскиды • раскиды, демки, про-настройки</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{
+  --bg:#050811;
+  --bg2:#070b18;
+  --panel:#0e1424;
+  --panel2:#151c32;
+  --border:#222a45;
+  --text:#e6edf7;
+  --muted:#8c9bb8;
+  --accent:#ffb640;
+  --accent2:#ffdf7f;
+  --danger:#ff5c5c;
+  --success:#55d78b;
+  --smoke:#9aa5b8;
+  --flash:#ffe066;
+  --molotov:#ff6b35;
+  --he:#4caf50;
+  --t:#e0a84a;
+  --ct:#5b9bd5;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background:radial-gradient(circle at top,#141b33 0,#050811 55%);
+  color:var(--text);
+  min-height:100vh;
+}
+header{
+  position:sticky;top:0;z-index:20;
+  background:linear-gradient(135deg,#0b1020cc,#02040acc);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid #ffffff12;
+  padding:10px 18px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.logo{
+  display:flex;align-items:center;gap:8px;
+  font-weight:900;font-size:20px;letter-spacing:.08em;text-transform:uppercase;
+}
+.logo span{color:var(--accent);}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{
+  border-radius:999px;
+  border:1px solid transparent;
+  background:#ffffff08;
+  color:var(--text);
+  padding:6px 11px;
+  font-size:12px;
+  cursor:pointer;
+  display:flex;align-items:center;gap:4px;
+}
+nav button span{font-size:13px}
+nav button.active{
+  background:var(--accent);
+  color:#111;
+  border-color:#00000040;
+}
+main{
+  max-width:1200px;
+  margin:0 auto;
+  padding:18px 14px 26px;
+}
+.tab{display:none}
+.tab.active{display:block;animation:fade .25s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+/* TOP HERO */
+.hero-top{
+  display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;margin-bottom:16px;
+}
+.hero-card{
+  flex:2 1 260px;
+  background: radial-gradient(circle at top left,#1f2b52,#0a0f1f);
+  border-radius:18px;
+  border:1px solid #ffffff1a;
+  padding:14px 16px;
+  position:relative;
+  overflow:hidden;
+}
+.hero-card::after{
+  content:"";position:absolute;inset:-60px;
+  background:radial-gradient(circle at top right,#ffb64022 0,#000 55%);
+  mix-blend-mode:screen;
+  opacity:.8;
+}
+.hero-inner{position:relative;z-index:1}
+.hero-title{font-size:22px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.hero-sub{font-size:13px;color:var(--muted);margin-top:4px}
+.hero-highlight{
+  margin-top:10px;
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 10px;border-radius:999px;
+  background:#050811aa;border:1px solid #ffffff20;
+  font-size:12px;
+}
+.hero-map{
+  flex:1 1 220px;
+  position:relative;
+  border-radius:18px;
+  border:1px solid #ffffff1a;
+  background:linear-gradient(145deg,#12182b,#060816);
+  overflow:hidden;
+  min-height:120px;
+}
+.hero-map img{
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.38;
+}
+.hero-map-inner{position:relative;padding:12px}
+.hero-map-name{font-weight:800;font-size:16px}
+.hero-map-info{font-size:12px;color:var(--muted);margin-top:4px}
+/* MAPS */
+.maps{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:10px;
+  margin-bottom:14px;
+}
+.map-btn{
+  position:relative;
+  border-radius:12px;
+  overflow:hidden;
+  border:1px solid #ffffff12;
+  background:#0c111f;
+  cursor:pointer;
+  min-height:90px;
+  padding:8px;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  transition:.18s transform,.18s border-color,.18s box-shadow;
+}
+.map-btn img{
+  position:absolute;inset:0;width:100%;height:100%;
+  object-fit:cover;opacity:.45;transition:.2s transform,.2s opacity;
+}
+.map-grad{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,transparent 30%,#05060c 100%);
+}
+.map-info{position:relative;z-index:1}
+.map-name{font-weight:700;font-size:14px;}
+.map-count{font-size:11px;color:#cfd8ffcc;margin-top:2px}
+.map-bar{
+  margin-top:5px;height:6px;border-radius:999px;
+  background:#00000040;overflow:hidden;
+}
+.map-bar-inner{
+  height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));
+}
+.map-btn:hover{transform:translateY(-2px);border-color:var(--accent);box-shadow:0 8px 18px #00000080;}
+.map-btn:hover img{opacity:.75;transform:scale(1.05);}
+.map-btn.active{border-color:var(--accent);box-shadow:0 0 0 1px #ffb64055;}
+/* FILTERS & GRID */
+.filters{
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;
+  background:var(--panel);
+  border-radius:14px;
+  border:1px solid var(--border);
+  padding:9px 10px;
+  margin-bottom:16px;
+}
+.chip{
+  border-radius:999px;
+  border:1px solid #ffffff20;
+  background:#0a0f1e;
+  padding:4px 10px;
+  font-size:11px;
+  cursor:pointer;
+  color:var(--text);
+}
+.chip.active{
+  background:var(--accent);
+  border-color:#00000050;
+  color:#111;
+  font-weight:700;
+}
+.sep{
+  width:1px;height:20px;
+  background:#ffffff18;
+}
+.filters input{
+  flex:1;min-width:160px;
+  border-radius:999px;
+  border:1px solid #ffffff20;
+  background:#050814;
+  color:var(--text);
+  font-size:12px;
+  padding:5px 9px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(310px,1fr));
+  gap:12px;
+}
+.card{
+  background:radial-gradient(circle at top left,#1a2342,#090f20);
+  border-radius:14px;
+  border:1px solid #ffffff14;
+  padding:12px;
+  display:flex;flex-direction:column;gap:6px;
+  font-size:13px;
+  position:relative;
+  overflow:hidden;
+}
+.card::before{
+  content:"";position:absolute;inset:-40px;
+  background:radial-gradient(circle at top right,#ffffff08 0,#0000 60%);
+  opacity:.7;pointer-events:none;
+}
+.card-inner{position:relative;z-index:1}
+.card.learned{border-left:3px solid var(--success);}
+.card-head{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:6px;
+}
+.card h3{font-size:14px;font-weight:700}
+.diff{font-size:11px;color:var(--accent)}
+.badges{display:flex;flex-wrap:wrap;gap:4px;margin-top:2px}
+.badge{
+  font-size:9px;
+  border-radius:999px;
+  padding:2px 7px;
+  font-weight:700;
+  text-transform:uppercase;
+}
+.b-smoke{background:var(--smoke);color:#111}
+.b-flash{background:var(--flash);color:#111}
+.b-molotov{background:var(--molotov);color:#111}
+.b-he{background:var(--he);color:#111}
+.b-T{background:var(--t);color:#111}
+.b-CT{background:var(--ct);color:#111}
+.b-throw{background:#2b324c;color:var(--text)}
+.route{font-size:11px;color:var(--muted);margin-top:2px}
+.route b{color:var(--text)}
+.card ol{margin:4px 0 0;padding-left:16px;font-size:12px;color:#dde6ff;line-height:1.4}
+.tip{
+  font-size:11px;
+  background:#2e230f;
+  border-left:3px solid var(--accent);
+  padding:5px 7px;
+  border-radius:6px;
+  color:#ffeaca;
+}
+.setpos{
+  font-family:Consolas,monospace;
+  font-size:11px;
+  background:#050814;
+  border-radius:6px;
+  border:1px solid #273154;
+  padding:5px 7px;
+  color:#9fe0a0;
+  cursor:pointer;
+  word-break:break-all;
+}
+.actions{
+  display:flex;flex-wrap:wrap;gap:6px;
+  margin-top:6px;
+}
+.btn{
+  border-radius:999px;
+  border:1px solid #ffffff20;
+  background:#070c19;
+  color:var(--text);
+  font-size:11px;
+  padding:4px 9px;
+  cursor:pointer;
+  display:inline-flex;align-items:center;gap:4px;
+  text-decoration:none;
+}
+.btn:hover{border-color:var(--accent);}
+.btn.on{background:var(--accent);color:#111;border-color:#00000060;}
+.btn.green.on{background:var(--success);border-color:#00000060;}
+.btn.danger{border-color:#ff8a8a44;color:#ffaaaa;}
+.empty{
+  grid-column:1/-1;
+  text-align:center;
+  padding:28px 12px;
+  font-size:13px;
+  color:var(--muted);
+}
+/* PANELS */
+.panel{
+  background:radial-gradient(circle at top left,#1a2445,#050814);
+  border-radius:16px;
+  border:1px solid #ffffff16;
+  padding:14px 14px 16px;
+  margin-bottom:14px;
+  font-size:13px;
+}
+.panel h2{font-size:16px;margin-bottom:4px;color:var(--accent);}
+.panel p{color:#d8e0ff;line-height:1.5}
+.panel small{color:var(--muted);font-size:11px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin-top:6px}
+.panel label{display:block;font-size:11px;color:var(--muted);margin-bottom:2px}
+.panel input,.panel select,.panel textarea{
+  width:100%;border-radius:10px;border:1px solid #ffffff1e;
+  background:#050814;color:var(--text);
+  padding:7px 9px;font-size:13px;
+}
+.panel textarea{min-height:70px;resize:vertical;}
+.primary{
+  border-radius:999px;border:none;
+  background:var(--accent);
+  color:#111;font-weight:800;
+  padding:7px 14px;margin-top:8px;
+  cursor:pointer;font-size:13px;
+}
+pre{
+  margin-top:8px;
+  background:#050814;
+  border-radius:12px;
+  border:1px solid #273154;
+  padding:10px;
+  font-size:12px;
+  color:#9fe0a0;
+  white-space:pre-wrap;
+}
+/* FLASHCARDS */
+.flash-wrap{max-width:620px;margin:0 auto}
+.flashcard{
+  margin-top:10px;
+  background:radial-gradient(circle at top,#1a2345,#060814);
+  border-radius:16px;
+  border:1px solid #ffffff1a;
+  padding:14px;
+  min-height:200px;
+  font-size:13px;
+}
+.flashcard h3{font-size:16px;margin-bottom:4px}
+.flashcard .answer{
+  border-top:1px solid #ffffff1a;
+  margin-top:6px;
+  padding-top:6px;
+  display:none;
+}
+.flashcard .answer.show{display:block;}
+.fstats{
+  display:flex;gap:16px;justify-content:center;
+  margin-top:6px;
+  font-size:12px;color:var(--muted);
+}
+.fstats b{color:var(--accent)}
+/* PLAYERS */
+.players{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:10px;
+}
+.player{
+  background:radial-gradient(circle at top left,#202b4a,#060814);
+  border-radius:14px;
+  border:1px solid #ffffff16;
+  padding:12px;
+  font-size:13px;
+}
+.player-top{display:flex;gap:10px;align-items:center}
+.avatar{
+  width:46px;height:46px;border-radius:14px;
+  background:conic-gradient(from 210deg,var(--accent),#ff7c7c,var(--accent2));
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;font-weight:900;color:#111;
+}
+.player h3{font-size:15px}
+.player .sub{font-size:11px;color:var(--muted)}
+.stats-row{
+  margin-top:6px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;
+}
+.stat{
+  text-align:center;
+  background:#050814;
+  border-radius:10px;
+  padding:6px 4px;
+  border:1px solid #ffffff14;
+}
+.stat b{display:block;color:var(--accent);font-size:14px}
+.stat span{font-size:10px;color:var(--muted)}
+.conv{
+  margin-top:6px;
+  background:#050814;
+  border-radius:10px;
+  padding:7px;
+  border:1px solid #273154;
+  font-size:12px;
+}
+.conv b{color:#9fe0a0}
+.player .actions{margin-top:7px}
+/* DEMO LOG */
+.log-item{
+  margin-top:8px;
+  background:#050814;
+  border-radius:10px;
+  border:1px solid #273154;
+  padding:8px;
+  display:flex;justify-content:space-between;gap:8px;align-items:flex-start;
+  font-size:12px;
+}
+.log-item h4{font-size:13px}
+.log-meta{color:var(--muted);font-size:11px;margin-top:2px}
+.log-link{color:var(--accent);text-decoration:none;font-size:11px}
+.log-note{margin-top:3px;color:#e3ecff}
+/* TOAST & FOOTER */
+.toast{
+  position:fixed;left:50%;bottom:16px;
+  transform:translateX(-50%) translateY(70px);
+  background:#11131a;
+  border-radius:999px;
+  border:1px solid #ffffff33;
+  padding:7px 14px;
+  font-size:12px;
+  color:var(--text);
+  display:flex;align-items:center;gap:6px;
+  box-shadow:0 10px 25px #000000a0;
+  transition:.23s;
+  z-index:50;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast span.icon{font-size:13px}
+footer{
+  text-align:center;
+  font-size:11px;
+  color:var(--muted);
+  padding:18px 10px 24px;
+}
+a{color:inherit}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><span>💣 CS2</span>РАСКИДЫ</div>
+  <nav>
+    <button class="active" data-tab="lineups"><span>🗺</span>Раскиды</button>
+    <button data-tab="train"><span>🧠</span>Карточки</button>
+    <button data-tab="demos"><span>🎬</span>Демки</button>
+    <button data-tab="pros"><span>🎯</span>Про‑настройки</button>
+    <button data-tab="config"><span>⚙</span>Конфиг</button>
+    <button data-tab="add"><span>➕</span>Свой раскид</button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ РАСКИДЫ ============ -->
+<section id="lineups" class="tab active">
+  <div class="hero-top">
+    <div class="hero-card">
+      <div class="hero-inner">
+        <div class="hero-title">Учись раскидам как про</div>
+        <div class="hero-sub">Готовые раскиды, свои сетапы, карточки для запоминания, демки и настройки топ‑игроков.</div>
+        <div class="hero-highlight">
+          <span>💡</span>
+          <span>Нажми на «Карточки» и прогоняй раскиды, пока не начнёшь вспоминать их с закрытыми глазами.</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-map" id="heroMap"></div>
+  </div>
+
+  <div class="maps" id="maps"></div>
+
+  <div class="filters">
+    <button class="chip active" data-type="all">Все</button>
+    <button class="chip" data-type="smoke">Смоки</button>
+    <button class="chip" data-type="flash">Флешки</button>
+    <button class="chip" data-type="molotov">Молотовы</button>
+    <button class="chip" data-type="he">HE</button>
+    <div class="sep"></div>
+    <button class="chip active" data-side="all">T+CT</button>
+    <button class="chip" data-side="T">T</button>
+    <button class="chip" data-side="CT">CT</button>
+    <div class="sep"></div>
+    <button class="chip" id="favOnly">⭐</button>
+    <button class="chip" id="hideLearned">Скрыть выуч.</button>
+    <input id="search" placeholder="поиск: окно, xbox, банан, jungle...">
+  </div>
+
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- ============ КАРТОЧКИ ============ -->
+<section id="train" class="tab">
+  <div class="flash-wrap">
+    <div class="panel">
+      <h2>Карточки раскидов</h2>
+      <p>Карточка показывает название и цель. Сначала вспоминаешь сам, потом раскрываешь ответ и отмечаешь, помнишь или нет.</p>
+      <div class="row">
+        <div>
+          <label>Карта</label>
+          <select id="trainMap"></select>
+        </div>
+        <div>
+          <label>Режим</label>
+          <select id="trainMode">
+            <option value="all">Все</option>
+            <option value="unlearned">Только не выученные</option>
+            <option value="fav">Только избранные</option>
+          </select>
+        </div>
+      </div>
+      <button class="primary" id="startTrain">▶ Начать</button>
+    </div>
+    <div class="fstats">
+      <div>Знаю: <b id="sCorrect">0</b></div>
+      <div>Повторить: <b id="sWrong">0</b></div>
+      <div>Осталось: <b id="sLeft">0</b></div>
+    </div>
+    <div class="flashcard" id="flashcard">
+      <p style="color:var(--muted)">Выбери карту и нажми «Начать».</p>
+    </div>
+    <div class="actions" style="justify-content:center;margin-top:8px" id="trainActions"></div>
+  </div>
+</section>
+
+<!-- ============ ДЕМКИ ============ -->
+<section id="demos" class="tab">
+  <div class="panel">
+    <h2>Демки топ‑игроков</h2>
+    <p>Сам файл демки (.dem) смотреть можно только в CS2, поэтому тут ссылки на HLTV (скачать демку) и POV/хайлайты на YouTube.</p>
+  </div>
+  <div class="players" id="demoPlayers"></div>
+
+  <div class="panel">
+    <h2>Как смотреть демку</h2>
+    <pre id="demoCmds">1. Скачай демку с HLTV (матч → GOTV Demo).
+2. Положи файл .dem в папку:
+   Steam\steamapps\common\Counter-Strike Global Offensive\game\csgo\
+3. В CS2 открой консоль и введи:
+   playdemo ИМЯ_ФАЙЛА
+4. Управление:
+   demoui               // панель (Shift+F2)
+   demo_timescale 0.5   // замедленно
+   demo_timescale 2     // быстро
+   demo_pause / demo_resume
+   spec_mode 4          // вид от первого лица
+   cl_draw_only_deathnotices 1 // оставить только килфид</pre>
+    <button class="primary" id="copyDemoCmds">📋 Скопировать команды</button>
+  </div>
+
+  <div class="panel">
+    <h2>Мой дневник демок</h2>
+    <div class="row">
+      <div><label>Игрок / матч</label><input id="dlName" placeholder="donk vs Vitality, Mirage"></div>
+      <div><label>Ссылка (HLTV или YouTube)</label><input id="dlLink" placeholder="https://www.hltv.org/matches/..."></div>
+    </div>
+    <label>Что я заметил / чему научился</label>
+    <textarea id="dlNote" placeholder="Как он отыгрывает мид на Mirage, какие флешки даёт, когда уходит на сейв..."></textarea>
+    <button class="primary" id="dlSave">💾 Добавить запись</button>
+    <div id="demoLog"></div>
+  </div>
+</section>
+
+<!-- ============ ПРО-НАСТРОЙКИ ============ -->
+<section id="pros" class="tab">
+  <div class="panel">
+    <h2>Настройки топ‑игроков</h2>
+    <p>Введи свой DPI — сайт покажет, какую сенсу ставить, чтобы иметь такой же eDPI, как у выбранного про.</p>
+    <div class="row">
+      <div>
+        <label>Мой DPI</label>
+        <input type="number" id="myDpi" value="800" min="100" step="50">
+      </div>
+      <div>
+        <label>Поиск игрока</label>
+        <input id="proSearch" placeholder="s1mple, ZywOo, donk...">
+      </div>
+    </div>
+    <small>Цифры приблизительные (по публичным данным). Актуальные настройки (прицел, viewmodel) смотри по ссылке prosettings.</small>
+  </div>
+  <div class="players" id="proGrid"></div>
+</section>
+
+<!-- ============ КОНФИГ ============ -->
+<section id="config" class="tab">
+  <div class="panel">
+    <h2>Конфиг для тренировки гранат</h2>
+    <p>Скопируй и вставь в консоль на локальном сервере / workshop‑карте.</p>
+    <pre id="cfgOut"></pre>
+    <button class="primary" id="copyCfg">📋 Скопировать одной строкой</button>
+  </div>
+</section>
+
+<!-- ============ СВОЙ РАСКИД ============ -->
+<section id="add" class="tab">
+  <div class="panel">
+    <h2>Добавить свой раскид</h2>
+    <p>В CS2 встань в точку броска → открой консоль → <code>getpos</code> → скопируй строку → вставь сюда.</p>
+    <div class="row">
+      <div><label>Карта</label><select id="fMap"></select></div>
+      <div><label>Граната</label>
+        <select id="fType">
+          <option value="smoke">Смок</option>
+          <option value="flash">Флешка</option>
+          <option value="molotov">Молотов</option>
+          <option value="he">HE</option>
+        </select>
+      </div>
+      <div><label>Сторона</label>
+        <select id="fSide">
+          <option>T</option>
+          <option>CT</option>
+        </select>
+      </div>
+      <div><label>Бросок</label>
+        <select id="fThrow">
+          <option>Обычный (ЛКМ)</option>
+          <option>Прыжок + бросок</option>
+          <option>Бег + прыжок + бросок</option>
+          <option>Бег + бросок</option>
+          <option>Слабый (ПКМ)</option>
+          <option>Средний (ЛКМ+ПКМ)</option>
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <div><label>Название *</label><input id="fTitle" placeholder="Смок в окно мида"></div>
+      <div><label>Откуда</label><input id="fFrom" placeholder="T-спавн"></div>
+      <div><label>Куда</label><input id="fTo" placeholder="Окно (Window)"></div>
+      <div><label>Сложность (1–3)</label>
+        <select id="fDiff"><option>1</option><option>2</option><option>3</option></select>
+      </div>
+    </div>
+    <label>Шаги (каждый с новой строки)</label>
+    <textarea id="fSteps" placeholder="Встань в угол...\nНаведи прицел на антенну...\nПрыжок + бросок"></textarea>
+    <label>Совет</label>
+    <input id="fTip" placeholder="Лучше всего использовать после флешки тиммейта">
+    <label>getpos / setpos строка</label>
+    <input id="fPos" placeholder="setpos 1136.0 -1120.0 -103.9;setang -31.5 -133.2 0.0">
+    <label>Ссылка на видео (YouTube)</label>
+    <input id="fVideo" placeholder="https://youtube.com/...">
+    <button class="primary" id="saveLineup">💾 Сохранить раскид</button>
+  </div>
+</section>
+</main>
+
+<footer>CS2 Раскиды • прогресс и свои раскиды хранятся в твоём браузере • изображения карт: публичный репозиторий ghostcap-gaming/cs2-map-images</footer>
+<div class="toast" id="toast"><span class="icon">✅</span><span id="toastText"></span></div>
+
+<script>
+// ====== ДАННЫЕ ======
+const MAPS = ["Mirage","Dust2","Inferno","Nuke","Ancient","Anubis","Overpass"];
+const MAP_FILE = {
+  Mirage:"de_mirage",Dust2:"de_dust2",Inferno:"de_inferno",
+  Nuke:"de_nuke",Ancient:"de_ancient",Anubis:"de_anubis",Overpass:"de_overpass"
+};
+const IMG_URL = m => "https://raw.githubusercontent.com/ghostcap-gaming/cs2-map-images/main/cs2/"+MAP_FILE[m]+".png";
+const TYPE_RU = {smoke:"Смок",flash:"Флешка",molotov:"Молотов",he:"HE"};
+const TYPE_EN = {smoke:"smoke",flash:"flash",molotov:"molotov",he:"he grenade"};
+
+// Больше раскидов (Mirage, Dust2, Inferno, Overpass, Nuke, Ancient, Anubis)
+const BASE = [
+  // MIRAGE — A
+  {id:"m_a_ct",map:"Mirage",type:"smoke",side:"T",title:"Смок в CT (A)",from:"T‑рампа",to:"CT‑спавн",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у стены на рампе, в углу ближе к ящикам","Прицелься в ориентир над аркой (край крыши/антенна)","Сделай прыжок + бросок"],tip:"Классика выхода на A, отрезает AWP из CT.",q:"mirage ct smoke a site"},
+  {id:"m_a_jungle",map:"Mirage",type:"smoke",side:"T",title:"Смок в Jungle",from:"Tetris",to:"Jungle",throw:"Прыжок + бросок",diff:2,
+   steps:["Запрыгни на Tetris","Прижмись к левой части ящика","Наведи прицел на край крыши над коннектором","Прыжок + бросок"],q:"mirage jungle smoke from tetris"},
+  {id:"m_a_stairs",map:"Mirage",type:"smoke",side:"T",title:"Смок в Stairs",from:"Рампа",to:"Stairs",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань у начала рампы около стены","Найди маленький выступ на стене напротив","Наведи прицел и брось обычным броском"],q:"mirage stairs smoke"},
+  {id:"m_a_palace",map:"Mirage",type:"molotov",side:"CT",title:"Молотов в Palace",from:"Default A",to:"Palace",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань за default ящиком на A","Наведи прицел в проём дворца (Palace)","Брось молотов ЛКМ"],tip:"Ломает ранний выход из Palace.",q:"mirage molotov palace from default"},
+
+  // MIRAGE — MID & B
+  {id:"m_mid_win",map:"Mirage",type:"smoke",side:"T",title:"Смок в окно (Window)",from:"T‑спавн",to:"Окно мида",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань в угол на T‑спавне справа","Прицелься в ориентир на далёком здании (край крыши/антенна)","Прыжок + бросок"],tip:"Позволяет безопасно занимать мид.",q:"mirage window smoke t spawn"},
+  {id:"m_mid_conn",map:"Mirage",type:"smoke",side:"T",title:"Смок в Connector",from:"Топ‑мид",to:"Connector",throw:"Прыжок + бросок",diff:2,
+   steps:["Прижмись к правой стене на топ‑миде","Наведи прицел на край крыши коннектора","Прыжок + бросок"],q:"mirage connector smoke"},
+  {id:"m_mid_short",map:"Mirage",type:"smoke",side:"T",title:"Смок в Short",from:"Топ‑мид",to:"Short",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у ящиков на топ‑миде","Прицелься чуть выше парапета шорта","Прыжок + бросок"],q:"mirage short smoke"},
+  {id:"m_b_mark_win",map:"Mirage",type:"smoke",side:"T",title:"Смок окно Market (B)",from:"Аппы B",to:"Окно Market",throw:"Обычный (ЛКМ)",diff:2,
+   steps:["Встань у выхода из B‑апартаментов к сайту","Наведи прицел в верхнюю часть окна Market","Брось обычным броском"],q:"mirage market window smoke"},
+  {id:"m_b_kitchen",map:"Mirage",type:"smoke",side:"T",title:"Смок Kitchen door",from:"Аппы B",to:"Kitchen door",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань в правом углу B‑апартаментов у выхода","Прицелься в ориентир на крыше кухни","Прыжок + бросок"],q:"mirage kitchen door smoke"},
+  {id:"m_b_short_molo",map:"Mirage",type:"molotov",side:"T",title:"Молотов в Short (B)",from:"B‑аппы",to:"Short угол",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань у прохода из аппов на B","Наведи прицел в угол, где обычно стоит CT на шорте","Брось молотов"],q:"mirage short molotov from apps"},
+  {id:"m_a_flash",map:"Mirage",type:"flash",side:"T",title:"Поп‑флешка на A с рампы",from:"Рампа",to:"A‑сайт",throw:"Слабый (ПКМ)",diff:1,
+   steps:["Встань у выхода с рампы","Наведи прицел чуть выше края стены на сайте","Брось флешку ПКМ так, чтобы она вылетела над сайтом"],q:"mirage a site pop flash from ramp"},
+
+  // DUST2
+  {id:"d_xbox",map:"Dust2",type:"smoke",side:"T",title:"Смок Xbox",from:"T‑спавн",to:"Xbox (мид)",throw:"Прыжок + бросок",diff:1,
+   steps:["Встань у угла стены на спавне","Наведи прицел на ориентир на стене/небе","Прыжок + бросок"],tip:"Дает пройти в short без пика с мида.",q:"dust2 xbox smoke"},
+  {id:"d_long_ct",map:"Dust2",type:"smoke",side:"T",title:"Смок CT с лонга",from:"Long A",to:"CT‑спавн",throw:"Прыжок + бросок",diff:2,
+   steps:["Пройди лонг‑двери, прижмись к стене","Прицелься над коробками/крышей CT","Прыжок + бросок"],q:"dust2 ct smoke from long"},
+  {id:"d_long_cross",map:"Dust2",type:"smoke",side:"T",title:"Смок Cross (двойной)",from:"Long A",to:"Cross",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у правой стены лонга","Прицелься чуть правее от центра перехода","Прыжок + бросок"],q:"dust2 cross smoke long"},
+  {id:"d_b_door",map:"Dust2",type:"smoke",side:"T",title:"Смок в двери B",from:"Верхние туннели",to:"Двери B",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Подойди к выходу из верхних туннелей","Прицелься в центральную часть двери","Брось смок"],q:"dust2 b doors smoke from tunnels"},
+  {id:"d_b_window",map:"Dust2",type:"smoke",side:"T",title:"Смок в окно B",from:"Верхние туннели",to:"Окно B",throw:"Прыжок + бросок",diff:2,
+   steps:["Прижмись к правой стене туннелей","Прицелься в верх рамы окна","Прыжок + бросок"],q:"dust2 b window smoke"},
+  {id:"d_short_flash",map:"Dust2",type:"flash",side:"T",title:"Флешка на short через мид",from:"Нижний мид",to:"Short",throw:"Слабый (ПКМ)",diff:1,
+   steps:["Встань под short'ом внизу","Брось флешку ПКМ через край здания","Выходи по флешке"],q:"dust2 short pop flash"},
+  {id:"d_long_molo",map:"Dust2",type:"molotov",side:"CT",title:"Молотов в лонг‑двери",from:"Long кар",to:"Лонг‑двери",throw:"Бег + бросок",diff:1,
+   steps:["Встань у машины на лонге","Разгонись к дверям","На бегу брось молотов в центр дверей"],q:"dust2 long doors molotov ct"},
+
+  // INFERNO
+  {id:"i_b_ct",map:"Inferno",type:"smoke",side:"T",title:"Смок CT на B",from:"Банан",to:"CT B",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у правой стены на банане","Прицелься в ориентир на крыше над CT","Прыжок + бросок"],q:"inferno ct smoke banana"},
+  {id:"i_b_coff",map:"Inferno",type:"smoke",side:"T",title:"Смок Coffins",from:"Банан",to:"Coffins",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань в углу у стенки банана","Прицелься в край крыши над гробы","Прыжок + бросок"],q:"inferno coffins smoke"},
+  {id:"i_b_car_molo",map:"Inferno",type:"molotov",side:"T",title:"Молотов в Car",from:"Банан",to:"Car на B",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань в середине банана","Наведи прицел на машину в упоре","Брось молотов"],q:"inferno car molotov banana"},
+  {id:"i_b_sandbag_molo",map:"Inferno",type:"molotov",side:"CT",title:"Молотов в sandbags",from:"Банан (CT)",to:"Sandbags",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань за стенкой CT на банане","Прицелься в верх мешков","Брось молотов"],q:"inferno sandbags molotov ct"},
+  {id:"i_a_pit",map:"Inferno",type:"smoke",side:"T",title:"Смок Pit с ковров",from:"A‑ковры",to:"Pit",throw:"Обычный (ЛКМ)",diff:2,
+   steps:["Выйди в окно ковров","Прижмись к правой стенке","Наведи прицел на край балкона","Брось смок"],q:"inferno pit smoke from apartments"},
+  {id:"i_mid_flash",map:"Inferno",type:"flash",side:"T",title:"Поп‑флешка на мид",from:"Second mid",to:"Mid",throw:"Слабый (ПКМ)",diff:1,
+   steps:["Встань у выхода на мид","Брось флешку ПКМ высоко над домами","Вместе с флешкой выбегай на мид"],q:"inferno mid pop flash"},
+
+  // OVERPASS
+  {id:"o_a_bank",map:"Overpass",type:"smoke",side:"T",title:"Смок в Bank",from:"A‑лонг",to:"Bank",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у ограждения на лонге","Прицелься в верх здания банка","Прыжок + бросок"],q:"overpass bank smoke long"},
+  {id:"o_a_truck",map:"Overpass",type:"smoke",side:"T",title:"Смок Truck",from:"A‑лонг",to:"Truck",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань чуть левее от скамейки на лонге","Наведи прицел на край крыши над грузовиком","Прыжок + бросок"],q:"overpass truck smoke long"},
+  {id:"o_b_heaven",map:"Overpass",type:"smoke",side:"T",title:"Смок Heaven (B)",from:"Монстр",to:"Heaven B",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у правой стенки монстра","Прицелься в край здания Heaven","Прыжок + бросок"],q:"overpass heaven smoke monster"},
+  {id:"o_b_graffiti",map:"Overpass",type:"smoke",side:"T",title:"Смок Graffiti (B)",from:"Монстр",to:"Graffiti",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань глубже в монстре, прижмись к стене","Наведи прицел на ориентир над граффити","Прыжок + бросок"],q:"overpass graffiti smoke"},
+  {id:"o_b_molo",map:"Overpass",type:"molotov",side:"CT",title:"Молотов в монстр",from:"B‑сайт",to:"Вход монстра",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань на B‑сайте ближе к монстру","Брось молотов в проём монстра","Оттянет ранний выход T"],q:"overpass monster molotov ct"},
+
+  // NUKE
+  {id:"n_outside_wall1",map:"Nuke",type:"smoke",side:"T",title:"Смок на красный (outside)",from:"T‑спавн",to:"Красный ящик",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у барьера на спавне","Прицелься в ориентир на верхнем ангаре","Прыжок + бросок"],q:"nuke red smoke"},
+  {id:"n_outside_wall2",map:"Nuke",type:"smoke",side:"T",title:"Смок на синий (outside)",from:"T‑спавн",to:"Синий",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань рядом с предыдущим смоком","Прицелься чуть правее на крыше","Прыжок + бросок"],q:"nuke blue smoke"},
+  {id:"n_hut_flash",map:"Nuke",type:"flash",side:"T",title:"Флешка в Hut",from:"Lobby",to:"Hut",throw:"Слабый (ПКМ)",diff:1,
+   steps:["Встань перед входом в Hut","Брось флешку ПКМ чуть выше дверного проёма","Влетай под флешку"],q:"nuke hut pop flash"},
+  {id:"n_squeaky_molo",map:"Nuke",type:"molotov",side:"CT",title:"Молотов в Squeaky",from:"A‑сайт",to:"Squeaky дверь",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань за default на A","Брось молотов прямо в дверь squeaky","Не даёт T выбежать фастом"],q:"nuke squeaky molotov ct"},
+
+  // ANCIENT
+  {id:"a_mid_ct",map:"Ancient",type:"smoke",side:"T",title:"Смок CT с мида",from:"Мид",to:"CT",throw:"Прыжок + бросок",diff:2,
+   steps:["Прижмись к правой стене мида","Прицелься в верх стены у CT","Прыжок + бросок"],q:"ancient mid ct smoke"},
+  {id:"a_b_cave",map:"Ancient",type:"smoke",side:"T",title:"Смок в Cave (B)",from:"B‑рампа",to:"Cave",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань у стены B‑рампы","Наведи прицел в проём Cave","Брось смок"],q:"ancient cave smoke"},
+  {id:"a_b_donut",map:"Ancient",type:"smoke",side:"T",title:"Смок Donut (A)",from:"Мид",to:"Donut",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у коробки на миде","Прицелься в край стены Donut","Прыжок + бросок"],q:"ancient donut smoke"},
+
+  // ANUBIS
+  {id:"an_a_ct",map:"Anubis",type:"smoke",side:"T",title:"Смок CT на A",from:"A‑main",to:"CT A",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань в глубоком углу A‑main","Прицелься в верх арки CT","Прыжок + бросок"],q:"anubis a ct smoke"},
+  {id:"an_a_heaven",map:"Anubis",type:"smoke",side:"T",title:"Смок Heaven на A",from:"A‑main",to:"Heaven",throw:"Прыжок + бросок",diff:2,
+   steps:["Встань у правой стены A‑main","Прицелься в ориентир над Heaven","Прыжок + бросок"],q:"anubis a heaven smoke"},
+  {id:"an_b_main",map:"Anubis",type:"smoke",side:"T",title:"Смок на B с main",from:"B‑main",to:"B‑сайт",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань у стены B‑main","Наведи прицел в проход на сайт","Брось смок"],q:"anubis b site smoke"},
+  {id:"an_b_molo",map:"Anubis",type:"molotov",side:"T",title:"Молотов в default B",from:"B‑main",to:"Default B",throw:"Обычный (ЛКМ)",diff:1,
+   steps:["Встань ближе к выходу из B‑main","Брось молотов в место установки бомбы","Прогоняет игрока с дефолта"],q:"anubis b default molotov"}
+];
+
+// ПРО‑игроки (примерные данные)
+const PROS = [
+ {name:"s1mple",country:"🇺🇦",role:"AWP",dpi:400,sens:3.09,res:"1280×960",aspect:"4:3 stretched",slug:"s1mple"},
+ {name:"ZywOo",country:"🇫🇷",role:"AWP",dpi:400,sens:2.0,res:"1280×960",aspect:"4:3 stretched",slug:"zywoo"},
+ {name:"donk",country:"🇷🇺",role:"Rifler",dpi:800,sens:1.25,res:"1280×960",aspect:"4:3 stretched",slug:"donk"},
+ {name:"NiKo",country:"🇧🇦",role:"Rifler",dpi:400,sens:1.5,res:"1280×960",aspect:"4:3 stretched",slug:"niko"},
+ {name:"m0NESY",country:"🇷🇺",role:"AWP",dpi:400,sens:2.0,res:"1280×960",aspect:"4:3 stretched",slug:"m0nesy"},
+ {name:"ropz",country:"🇪🇪",role:"Rifler",dpi:400,sens:1.77,res:"1920×1080",aspect:"16:9",slug:"ropz"},
+ {name:"Twistzz",country:"🇨🇦",role:"Rifler",dpi:400,sens:1.6,res:"1280×960",aspect:"4:3 stretched",slug:"twistzz"},
+ {name:"device",country:"🇩🇰",role:"AWP",dpi:400,sens:1.9,res:"1280×960",aspect:"4:3 stretched",slug:"device"},
+ {name:"sh1ro",country:"🇷🇺",role:"AWP",dpi:400,sens:1.45,res:"1280×960",aspect:"4:3 stretched",slug:"sh1ro"},
+ {name:"electroNic",country:"🇷🇺",role:"Rifler",dpi:400,sens:2.2,res:"1280×960",aspect:"4:3 stretched",slug:"electronic"}
+];
+const DEMO_FOCUS = {
+  AWP:[
+    "Где он занимает первую позицию на CT и как быстро меняет угол после выстрела.",
+    "Как использует флешки/смоки тиммейтов для агрессивных пиков.",
+    "В каких раундах берёт AWP, а когда играет с пистолетом/райфлом."
+  ],
+  Rifler:[
+    "Как он выходит на точку: какие углы префайрит, когда даёт флешки.",
+    "Как двигается между позициями и когда ротируется на другой плант.",
+    "Как доигрывает клатчи: не пикает лишний раз, использует гранаты."
+  ]
+};
+
+// ====== СОСТОЯНИЕ ======
+const LS = k => {try{return JSON.parse(localStorage.getItem(k));}catch{return null;}};
+const SAVE = (k,v)=>localStorage.setItem(k,JSON.stringify(v));
+let custom = LS("cs2_custom") || [];
+let fav = new Set(LS("cs2_fav") || []);
+let learned = new Set(LS("cs2_learned") || []);
+let demoLog = LS("cs2_demolog") || [];
+let state = {map:"Mirage",type:"all",side:"all",favOnly:false,hideLearned:false,q:""};
+const all = ()=>[...BASE,...custom];
+const $ = s=>document.querySelector(s);
+const $$ = s=>document.querySelectorAll(s);
+const esc = s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const videoUrl = l => l.video || "https://www.youtube.com/results?search_query="+encodeURIComponent("CS2 "+(l.q||`${l.map} ${l.to} ${TYPE_EN[l.type]}`));
+
+function toast(msg,icon="✅"){
+  $("#toastText").textContent=msg;
+  $("#toast .icon").textContent=icon;
+  const t=$("#toast");t.classList.add("show");
+  clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),1600);
+}
+
+// ====== ТАБЫ ======
+$$("nav button").forEach(b=>{
+  b.onclick=()=>{
+    $$("nav button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    $$(".tab").forEach(t=>t.classList.remove("active"));
+    $("#"+b.dataset.tab).classList.add("active");
+    window.scrollTo({top:0,behavior:"smooth"});
+  };
+});
+
+// ====== MAP HERO & MAPS ======
+function renderHeroMap(){
+  const list = all().filter(l=>l.map===state.map);
+  const learnedCount = list.filter(l=>learned.has(l.id)).length;
+  const img = IMG_URL(state.map);
+  $("#heroMap").innerHTML = `
+    <img src="${img}" alt="${state.map}" onerror="this.style.display='none'">
+    <div class="hero-map-inner">
+      <div class="hero-map-name">${state.map}</div>
+      <div class="hero-map-info">${learnedCount}/${list.length} раскидов выучено</div>
+    </div>`;
+}
+
+function renderMaps(){
+  $("#maps").innerHTML = MAPS.map(m=>{
+    const list=all().filter(l=>l.map===m);
+    const done=list.filter(l=>learned.has(l.id)).length;
+    const pct=list.length?Math.round(done/list.length*100):0;
+    const img=IMG_URL(m);
+    return `<button class="map-btn ${state.map===m?"active":""}" data-map="${m}">
+      <img src="${img}" alt="${m}" onerror="this.style.display='none'">
+      <div class="map-grad"></div>
+      <div class="map-info">
+        <div class="map-name">${m}</div>
+        <div class="map-count">${done}/${list.length} выучено</div>
+        <div class="map-bar"><div class="map-bar-inner" style="width:${pct}%"></div></div>
+      </div>
+    </button>`;
+  }).join("");
+  $$(".map-btn").forEach(b=>b.onclick=()=>{state.map=b.dataset.map;renderMaps();renderHeroMap();renderGrid();});
+}
+
+// ====== GRID РАСКИДОВ ======
+function renderGrid(){
+  let list = all().filter(l=>l.map===state.map);
+  if(state.type!=="all") list=list.filter(l=>l.type===state.type);
+  if(state.side!=="all") list=list.filter(l=>l.side===state.side);
+  if(state.favOnly) list=list.filter(l=>fav.has(l.id));
+  if(state.hideLearned) list=list.filter(l=>!learned.has(l.id));
+  if(state.q) list=list.filter(l=>(l.title+l.from+l.to+(l.steps||[]).join(" ")).toLowerCase().includes(state.q));
+
+  if(!list.length){
+    $("#grid").innerHTML='<div class="empty">Ничего не найдено. Попробуй изменить фильтры или добавить свои раскиды.</div>';
+    return;
+  }
+
+  $("#grid").innerHTML = list.map(l=>`
+    <div class="card ${learned.has(l.id)?"learned":""}">
+      <div class="card-inner">
+        <div class="card-head">
+          <h3>${esc(l.title)}</h3>
+          <div class="diff">${"★".repeat(l.diff||1)}${"☆".repeat(Math.max(0,3-(l.diff||1)))}</div>
+        </div>
+        <div class="badges">
+          <span class="badge b-${l.type}">${TYPE_RU[l.type]}</span>
+          <span class="badge b-${l.side}">${l.side}</span>
+          <span class="badge b-throw">${esc(l.throw)}</span>
+          ${l.custom?'<span class="badge b-throw">Мой</span>':""}
+        </div>
+        <div class="route">📍 <b>${esc(l.from||"—")}</b> → 🎯 <b>${esc(l.to||"—")}</b></div>
+        ${l.steps?.length?`<ol>${l.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}
+        ${l.tip?`<div class="tip">💡 ${esc(l.tip)}</div>`:""}
+        ${l.pos?`<div class="setpos" data-copy="${esc(l.pos)}">📋 ${esc(l.pos)}</div>`:""}
+        <div class="actions">
+          <button class="btn ${fav.has(l.id)?"on":""}" data-fav="${l.id}">⭐ Избранное</button>
+          <button class="btn green ${learned.has(l.id)?"on":""}" data-learn="${l.id}">${learned.has(l.id)?"✅ Выучено":"☐ Выучить"}</button>
+          <a class="btn" href="${videoUrl(l)}" target="_blank" rel="noopener">▶ Видео</a>
+          ${l.custom?`<button class="btn danger" data-del="${l.id}">🗑 Удалить</button>`:""}
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+$("#grid").addEventListener("click",e=>{
+  const t=e.target.closest("[data-fav],[data-learn],[data-del],[data-copy]");
+  if(!t) return;
+  if(t.dataset.fav){
+    const id=t.dataset.fav;
+    fav.has(id)?fav.delete(id):fav.add(id);
+    SAVE("cs2_fav",[...fav]);
+  }
+  if(t.dataset.learn){
+    const id=t.dataset.learn;
+    if(learned.has(id)) learned.delete(id);
+    else {learned.add(id); toast("Раскид отмечен как выученный");}
+    SAVE("cs2_learned",[...learned]);
+  }
+  if(t.dataset.del){
+    if(confirm("Удалить этот раскид?")){
+      custom=custom.filter(c=>c.id!==t.dataset.del);
+      SAVE("cs2_custom",custom);
+    }
+  }
+  if(t.dataset.copy){
+    navigator.clipboard.writeText(t.dataset.copy)
+      .then(()=>toast("Команда скопирована — вставь в консоль CS2"))
+      .catch(()=>toast("Не удалось скопировать","⚠️"));
+  }
+  renderMaps();renderHeroMap();renderGrid();
+});
+
+// фильтры
+$$("[data-type]").forEach(b=>b.onclick=()=>{
+  $$("[data-type]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.type=b.dataset.type;renderGrid();
+});
+$$("[data-side]").forEach(b=>b.onclick=()=>{
+  $$("[data-side]").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  state.side=b.dataset.side;renderGrid();
+});
+$("#favOnly").onclick=e=>{state.favOnly=!state.favOnly;e.target.classList.toggle("active");renderGrid();};
+$("#hideLearned").onclick=e=>{state.hideLearned=!state.hideLearned;e.target.classList.toggle("active");renderGrid();};
+$("#search").oninput=e=>{state.q=e.target.value.toLowerCase().trim();renderGrid();};
+
+// ====== КОНФИГ ======
+const CFG = [
+  "sv_cheats 1",
+  "sv_infinite_ammo 1",
+  "ammo_grenade_limit_total 5",
+  "sv_grenade_trajectory_prac_pipreview 1",
+  "sv_showimpacts 1",
+  "mp_buy_anywhere 1",
+  "mp_buytime 9999",
+  "mp_maxmoney 60000",
+  "mp_startmoney 60000",
+  "mp_freezetime 0",
+  "mp_roundtime_defuse 60",
+  "mp_roundtime 60",
+  "bot_kick",
+  "mp_warmup_end",
+  'bind "n" "sv_rethrow_last_grenade"',
+  'bind "v" "noclip"'
+];
+$("#cfgOut").textContent = CFG.join("\n");
+$("#copyCfg").onclick=()=>{
+  navigator.clipboard.writeText($("#cfgOut").textContent.replace(/\n/g,"; "))
+    .then(()=>toast("Конфиг скопирован одной строкой"))
+    .catch(()=>toast("Не удалось скопировать","⚠️"));
+};
+
+// ====== ДОБАВИТЬ РАСКИД ======
+$("#fMap").innerHTML = MAPS.map(m=>`<option>${m}</option>`).join("");
+$("#saveLineup").onclick=()=>{
+  const title=$("#fTitle").value.trim();
+  if(!title) return toast("Введи название раскида","⚠️");
+  const l={
+    id:"c"+Date.now(),
+    custom:true,
+    map:$("#fMap").value,
+    type:$("#fType").value,
+    side:$("#fSide").value,
+    throw:$("#fThrow").value,
+    title,
+    from:$("#fFrom").value.trim(),
+    to:$("#fTo").value.trim(),
+    diff:+$("#fDiff").value||1,
+    steps:$("#fSteps").value.split("\n").map(s=>s.trim()).filter(Boolean),
+    tip:$("#fTip").value.trim(),
+    pos:$("#fPos").value.trim(),
+    video:$("#fVideo").value.trim()
+  };
+  custom.push(l);
+  SAVE("cs2_custom",custom);
+  ["#fTitle","#fFrom","#fTo","#fSteps","#fTip","#fPos","#fVideo"].forEach(s=>$(s).value="");
+  state.map=l.map;
+  renderMaps();renderHeroMap();renderGrid();
+  toast("Свой раскид сохранён");
+};
+
+// ====== КАРТОЧКИ ======
+$("#trainMap").innerHTML = `<option value="all">Все карты</option>`+MAPS.map(m=>`<option>${m}</option>`).join("");
+let deck=[],cur=null,correct=0,wrong=0;
+function updStats(){ $("#sCorrect").textContent=correct;$("#sWrong").textContent=wrong;$("#sLeft").textContent=deck.length; }
+
+$("#startTrain").onclick=()=>{
+  const m=$("#trainMap").value,mode=$("#trainMode").value;
+  deck = all().filter(l=>{
+    if(m!=="all" && l.map!==m) return false;
+    if(mode==="unlearned" && learned.has(l.id)) return false;
+    if(mode==="fav" && !fav.has(l.id)) return false;
+    return true;
+  }).sort(()=>Math.random()-0.5);
+  correct=wrong=0;
+  if(!deck.length){
+    $("#flashcard").innerHTML='<p style="color:var(--muted)">Нет раскидов под выбранные фильтры.</p>';
+    $("#trainActions").innerHTML="";
+    updStats();
+    return;
+  }
+  nextCard();
+};
+
+function nextCard(){
+  updStats();
+  if(!deck.length){
+    $("#flashcard").innerHTML=`<h3>Готово!</h3><p>Знаю: ${correct} • Нужно повторить: ${wrong}</p>`;
+    $("#trainActions").innerHTML="";
+    return;
+  }
+  cur=deck.shift();
+  $("#flashcard").innerHTML = `
+    <div class="badges">
+      <span class="badge b-throw">${cur.map}</span>
+      <span class="badge b-${cur.type}">${TYPE_RU[cur.type]}</span>
+      <span class="badge b-${cur.side}">${cur.side}</span>
+    </div>
+    <h3>${esc(cur.title)}</h3>
+    <p style="color:var(--muted)">Цель: ${esc(cur.to||"—")}. Вспомни откуда кидать и какой тип броска.</p>
+    <div class="answer" id="ans">
+      <p><b>Откуда:</b> ${esc(cur.from||"—")}</p>
+      <p><b>Бросок:</b> ${esc(cur.throw)}</p>
+      ${cur.steps?.length?`<ol>${cur.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>`:""}
+      ${cur.tip?`<div class="tip">${esc(cur.tip)}</div>`:""}
+    </div>
+  `;
+  $("#trainActions").innerHTML='<button class="btn" id="showAns">Показать ответ</button>';
+  $("#showAns").onclick=()=>{
+    $("#ans").classList.add("show");
+    $("#trainActions").innerHTML='<button class="btn danger" id="btnBad">Не помню</button><button class="btn on" id="btnOk">Знаю</button>';
+    $("#btnOk").onclick=()=>{
+      correct++; learned.add(cur.id); SAVE("cs2_learned",[...learned]); renderMaps();renderHeroMap();renderGrid(); nextCard();
+    };
+    $("#btnBad").onclick=()=>{ wrong++; deck.push(cur); nextCard(); };
+  };
+}
+
+// ====== ДЕМКИ ======
+function renderDemoPlayers(){
+  $("#demoPlayers").innerHTML = PROS.map(p=>{
+    const focusList = DEMO_FOCUS[p.role] || [];
+    const f = focusList.length ? focusList[p.name.length % focusList.length] : "";
+    return `<div class="player">
+      <div class="player-top">
+        <div class="avatar">${esc(p.name[0].toUpperCase())}</div>
+        <div>
+          <h3>${p.country} ${esc(p.name)}</h3>
+          <div class="sub">${p.role}</div>
+        </div>
+      </div>
+      ${f?`<div class="tip" style="margin-top:6px">${esc(f)}</div>`:""}
+      <div class="actions">
+        <a class="btn" href="https://www.hltv.org/search?query=${encodeURIComponent(p.name)}" target="_blank" rel="noopener">📥 HLTV</a>
+        <a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.name+' POV CS2')}" target="_blank" rel="noopener">▶ POV</a>
+        <a class="btn" href="https://www.youtube.com/results?search_query=${encodeURIComponent(p.name+' CS2 highlights')}" target="_blank" rel="noopener">⭐ Хайлайты</a>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("#copyDemoCmds").onclick=()=>{
+  navigator.clipboard.writeText($("#demoCmds").textContent)
+    .then(()=>toast("Команды для демок скопированы"))
+    .catch(()=>toast("Не удалось скопировать","⚠️"));
+};
+// лог демок
+function renderDemoLog(){
+  if(!demoLog.length){
+    $("#demoLog").innerHTML='<p style="color:var(--muted);margin-top:6px">Пока пусто. Посмотри демку про‑игрока и запиши, что заметил.</p>';
+    return;
+  }
+  $("#demoLog").innerHTML = demoLog.map((d,i)=>`
+    <div class="log-item">
+      <div>
+        <h4>${esc(d.name)}</h4>
+        <div class="log-meta">${esc(d.date)}${d.link?` • <a class="log-link" href="${esc(d.link)}" target="_blank" rel="noopener">ссылка</a>`:""}</div>
+        ${d.note?`<div class="log-note">${esc(d.note)}</div>`:""}
+      </div>
+      <button class="btn danger" data-dl="${i}">🗑</button>
+    </div>
+  `).join("");
+}
+$("#dlSave").onclick=()=>{
+  const name=$("#dlName").value.trim();
+  if(!name) return toast("Укажи, чью демку ты смотрел","⚠️");
+  demoLog.unshift({
+    name,
+    link:$("#dlLink").value.trim(),
+    note:$("#dlNote").value.trim(),
+    date:new Date().toLocaleDateString("ru-RU")
+  });
+  SAVE("cs2_demolog",demoLog);
+  ["#dlName","#dlLink","#dlNote"].forEach(s=>$(s).value="");
+  renderDemoLog();
+  toast("Запись про демку сохранена");
+};
+$("#demoLog").addEventListener("click",e=>{
+  const b=e.target.closest("[data-dl]");
+  if(!b) return;
+  demoLog.splice(+b.dataset.dl,1);
+  SAVE("cs2_demolog",demoLog);
+  renderDemoLog();
+});
+
+// ====== ПРО‑НАСТРОЙКИ ======
+$("#myDpi").value = LS("cs2_mydpi") || 800;
+function renderPros(){
+  const myDpi = Math.max(1,+$("#myDpi").value||800);
+  SAVE("cs2_mydpi",myDpi);
+  const q=$("#proSearch").value.toLowerCase().trim();
+  const list = PROS.filter(p=>p.name.toLowerCase().includes(q));
+  if(!list.length){
+    $("#proGrid").innerHTML='<div class="empty">Игрок не найден. Попробуй другую раскладку ника.</div>';
+    return;
+  }
+  $("#proGrid").innerHTML = list.map(p=>{
+    const edpi = Math.round(p.dpi*p.sens);
+    const mySens = (edpi/myDpi).toFixed(3).replace(/\.?0+$/,"");
+    return `<div class="player">
+      <div class="player-top">
+        <div class="avatar">${esc(p.name[0].toUpperCase())}</div>
+        <div>
+          <h3>${p.country} ${esc(p.name)}</h3>
+          <div class="sub">${p.role} • ${p.res} • ${p.aspect}</div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><b>${p.dpi}</b><span>DPI</span></div>
+        <div class="stat"><b>${p.sens}</b><span>Сенса</span></div>
+        <div class="stat"><b>${edpi}</b><span>eDPI</span></div>
+      </div>
+      <div class="conv">
+        При твоём DPI ${myDpi} эквивалентная сенса:<br>
+        <b>sensitivity ${mySens}</b>
+      </div>
+      <div class="actions">
+        <button class="btn on" data-sens="${mySens}">📋 Скопировать sensitivity</button>
+        <a class="btn" href="https://prosettings.net/players/${p.slug}/" target="_blank" rel="noopener">🔗 prosettings</a>
+      </div>
+    </div>`;
+  }).join("");
+}
+$("#myDpi").oninput=renderPros;
+$("#proSearch").oninput=renderPros;
+$("#proGrid").addEventListener("click",e=>{
+  const b=e.target.closest("[data-sens]");
+  if(!b) return;
+  const cmd = "sensitivity "+b.dataset.sens;
+  navigator.clipboard.writeText(cmd)
+    .then(()=>toast("Скопировано: "+cmd))
+    .catch(()=>toast("Не удалось скопировать","⚠️"));
+});
+
+// ====== INIT ======
+renderMaps();
+renderHeroMap();
+renderGrid();
+renderDemoPlayers();
+renderDemoLog();
+renderPros();
+</script>
+</body>
+</html>
